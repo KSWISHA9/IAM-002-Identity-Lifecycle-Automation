@@ -1,0 +1,7 @@
+TicketId,RequestType,ApprovalStatus,RequestedBy,FirstName,LastName,SamAccountName,Department,JobTitle,Manager,Office,EmployeeType,EffectiveDate
+SNOW-1001,Joiner,Approved,HR,Tony,Stark,,Engineering,Cloud Engineer,Nick Fury,New York,Employee,2026-07-08
+SNOW-1002,Joiner,Approved,HR,Natasha,Romanoff,,Security,Security Analyst,Nick Fury,Washington DC,Employee,2026-07-08
+SNOW-1003,Joiner,Approved,HR,Peter,Parker,,IT,Help Desk Technician,Tony Stark,New York,Intern,2026-07-08
+SNOW-2001,Mover,Approved,HR,Peter,Parker,pparker,Engineering,Junior Cloud Engineer,Tony Stark,New York,Employee,2026-07-15
+SNOW-2002,Mover,Pending,HR,Bruce,Banner,bbanner,Security,Security Engineer,Nick Fury,New York,Employee,2026-07-15
+SNOW-3001,Leaver,Approved,HR,Natasha,Romanoff,nromanoff,Security,Security Analyst,Nick Fury,Washington DC,Employee,2026-07-20
