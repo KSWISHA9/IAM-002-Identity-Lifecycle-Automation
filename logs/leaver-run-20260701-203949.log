@@ -1,0 +1,30 @@
+2026-07-01 20:39:49 [INFO] Starting Leaver workflow.
+2026-07-01 20:39:49 [INFO] Processing leaver: nromanoff
+2026-07-01 20:39:49 [INFO] Ticket: SNOW-3001
+2026-07-01 20:39:49 [INFO] Department: Security
+2026-07-01 20:39:49 [INFO] Termination Date: 2026-07-20
+2026-07-01 20:39:49 [INFO] Reason: Voluntary
+2026-07-01 20:39:49 [INFO] Manager: Nick Fury
+2026-07-01 20:39:49 [INFO] WHATIF: Would disable AD account nromanoff
+2026-07-01 20:39:49 [INFO] WHATIF: Would block Entra sign-in
+2026-07-01 20:39:49 [INFO] WHATIF: Would revoke refresh tokens
+2026-07-01 20:39:49 [INFO] WHATIF: Would remove group memberships
+2026-07-01 20:39:49 [INFO] WHATIF: Would remove Microsoft 365 licenses
+2026-07-01 20:39:49 [INFO] WHATIF: Would move account to Disabled Users OU
+2026-07-01 20:39:49 [INFO] WHATIF: Would create rollback record before changes
+2026-07-01 20:39:49 [INFO] Completed Leaver workflow for nromanoff
+2026-07-01 20:39:49 [INFO] Processing leaver: pparker
+2026-07-01 20:39:49 [INFO] Ticket: SNOW-3002
+2026-07-01 20:39:49 [INFO] Department: Engineering
+2026-07-01 20:39:49 [INFO] Termination Date: 2026-07-21
+2026-07-01 20:39:49 [INFO] Reason: Internship Ended
+2026-07-01 20:39:49 [INFO] Manager: Tony Stark
+2026-07-01 20:39:49 [INFO] WHATIF: Would disable AD account pparker
+2026-07-01 20:39:49 [INFO] WHATIF: Would block Entra sign-in
+2026-07-01 20:39:49 [INFO] WHATIF: Would revoke refresh tokens
+2026-07-01 20:39:49 [INFO] WHATIF: Would remove group memberships
+2026-07-01 20:39:49 [INFO] WHATIF: Would remove Microsoft 365 licenses
+2026-07-01 20:39:49 [INFO] WHATIF: Would move account to Disabled Users OU
+2026-07-01 20:39:49 [INFO] WHATIF: Would create rollback record before changes
+2026-07-01 20:39:49 [INFO] Completed Leaver workflow for pparker
+2026-07-01 20:39:49 [INFO] Leaver workflow completed.

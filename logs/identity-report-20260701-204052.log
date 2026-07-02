@@ -1,0 +1,17 @@
+2026-07-01 20:40:52 [INFO] Starting Identity Lifecycle Report.
+2026-07-01 20:40:52 [INFO] Joiner records found: 3
+2026-07-01 20:40:52 [INFO] Mover records found: 2
+2026-07-01 20:40:52 [INFO] Leaver records found: 2
+2026-07-01 20:40:52 [INFO] Departments represented in Joiner feed:
+2026-07-01 20:40:52 [INFO] Engineering: 1
+2026-07-01 20:40:52 [INFO] IT: 1
+2026-07-01 20:40:52 [INFO] Security: 1
+2026-07-01 20:40:52 [INFO] ServiceNow-style tickets reviewed:
+2026-07-01 20:40:52 [INFO] SNOW-1001
+2026-07-01 20:40:52 [INFO] SNOW-1002
+2026-07-01 20:40:52 [INFO] SNOW-1003
+2026-07-01 20:40:52 [INFO] SNOW-2001
+2026-07-01 20:40:52 [INFO] SNOW-2002
+2026-07-01 20:40:52 [INFO] SNOW-3001
+2026-07-01 20:40:52 [INFO] SNOW-3002
+2026-07-01 20:40:52 [INFO] Identity Lifecycle Report completed.

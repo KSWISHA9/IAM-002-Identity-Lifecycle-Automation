@@ -1,0 +1,4 @@
+FirstName,LastName,Department,JobTitle,Manager,Office,EmployeeType,StartDate,TicketId
+Tony,Stark,Engineering,Cloud Engineer,Nick Fury,New York,Employee,2026-07-08,SNOW-1001
+Natasha,Romanoff,Security,Security Analyst,Nick Fury,Washington DC,Employee,2026-07-08,SNOW-1002
+Peter,Parker,IT,Help Desk Technician,Tony Stark,New York,Intern,2026-07-08,SNOW-1003

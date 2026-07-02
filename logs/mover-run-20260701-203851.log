@@ -1,0 +1,20 @@
+2026-07-01 20:38:51 [INFO] Starting Mover workflow.
+2026-07-01 20:38:51 [INFO] Processing mover: tstark
+2026-07-01 20:38:51 [INFO] Ticket: SNOW-2001
+2026-07-01 20:38:51 [INFO] Department Change: Engineering -> Security
+2026-07-01 20:38:51 [INFO] Title Change: Cloud Engineer -> Security Architect
+2026-07-01 20:38:51 [INFO] WHATIF: Would update department and title for tstark
+2026-07-01 20:38:51 [INFO] WHATIF: Would remove old department groups
+2026-07-01 20:38:51 [INFO] WHATIF: Would assign new groups: Security-Users, VPN-Users, M365-E5
+2026-07-01 20:38:51 [INFO] WHATIF: Would update manager to Nick Fury
+2026-07-01 20:38:51 [INFO] Completed Mover workflow for tstark
+2026-07-01 20:38:51 [INFO] Processing mover: pparker
+2026-07-01 20:38:51 [INFO] Ticket: SNOW-2002
+2026-07-01 20:38:51 [INFO] Department Change: IT -> Engineering
+2026-07-01 20:38:51 [INFO] Title Change: Help Desk Technician -> Junior Cloud Engineer
+2026-07-01 20:38:51 [INFO] WHATIF: Would update department and title for pparker
+2026-07-01 20:38:51 [INFO] WHATIF: Would remove old department groups
+2026-07-01 20:38:51 [INFO] WHATIF: Would assign new groups: Engineering-Users, VPN-Users, M365-E3
+2026-07-01 20:38:51 [INFO] WHATIF: Would update manager to Tony Stark
+2026-07-01 20:38:51 [INFO] Completed Mover workflow for pparker
+2026-07-01 20:38:51 [INFO] Mover workflow completed.

@@ -1,0 +1,29 @@
+2026-07-01 20:37:01 [INFO] Starting Joiner workflow.
+2026-07-01 20:37:01 [INFO] Processing Tony Stark
+2026-07-01 20:37:01 [INFO] Generated Username: tstark
+2026-07-01 20:37:01 [INFO] Generated UPN: tstark@omniverse.local
+2026-07-01 20:37:01 [INFO] Ticket: SNOW-1001
+2026-07-01 20:37:01 [INFO] Assigned Groups: Engineering-Users, VPN-Users, M365-E3
+2026-07-01 20:37:01 [INFO] WHATIF: Would create AD user tstark@omniverse.local
+2026-07-01 20:37:01 [INFO] WHATIF: Would assign groups Engineering-Users, VPN-Users, M365-E3
+2026-07-01 20:37:01 [INFO] WHATIF: Would assign license based on department
+2026-07-01 20:37:01 [INFO] Completed Joiner workflow for tstark@omniverse.local
+2026-07-01 20:37:01 [INFO] Processing Natasha Romanoff
+2026-07-01 20:37:01 [INFO] Generated Username: nromanoff
+2026-07-01 20:37:01 [INFO] Generated UPN: nromanoff@omniverse.local
+2026-07-01 20:37:01 [INFO] Ticket: SNOW-1002
+2026-07-01 20:37:01 [INFO] Assigned Groups: Security-Users, VPN-Users, M365-E5
+2026-07-01 20:37:01 [INFO] WHATIF: Would create AD user nromanoff@omniverse.local
+2026-07-01 20:37:01 [INFO] WHATIF: Would assign groups Security-Users, VPN-Users, M365-E5
+2026-07-01 20:37:01 [INFO] WHATIF: Would assign license based on department
+2026-07-01 20:37:01 [INFO] Completed Joiner workflow for nromanoff@omniverse.local
+2026-07-01 20:37:01 [INFO] Processing Peter Parker
+2026-07-01 20:37:01 [INFO] Generated Username: pparker
+2026-07-01 20:37:01 [INFO] Generated UPN: pparker@omniverse.local
+2026-07-01 20:37:01 [INFO] Ticket: SNOW-1003
+2026-07-01 20:37:01 [INFO] Assigned Groups: IT-Users, HelpDesk-Users, M365-E3
+2026-07-01 20:37:01 [INFO] WHATIF: Would create AD user pparker@omniverse.local
+2026-07-01 20:37:01 [INFO] WHATIF: Would assign groups IT-Users, HelpDesk-Users, M365-E3
+2026-07-01 20:37:01 [INFO] WHATIF: Would assign license based on department
+2026-07-01 20:37:01 [INFO] Completed Joiner workflow for pparker@omniverse.local
+2026-07-01 20:37:01 [INFO] Joiner workflow completed.

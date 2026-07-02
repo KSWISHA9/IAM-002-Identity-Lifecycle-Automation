@@ -1,0 +1,3 @@
+SamAccountName,OldDepartment,NewDepartment,OldTitle,NewTitle,Manager,EffectiveDate,TicketId
+tstark,Engineering,Security,Cloud Engineer,Security Architect,Nick Fury,2026-07-15,SNOW-2001
+pparker,IT,Engineering,Help Desk Technician,Junior Cloud Engineer,Tony Stark,2026-07-15,SNOW-2002
