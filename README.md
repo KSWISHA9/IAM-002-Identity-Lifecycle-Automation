@@ -1,271 +1,178 @@
-# IAM-002 — Identity Lifecycle Automation
+﻿# IAM-003 - Identity Lifecycle Automation
 
-## Overview
+> OmniVerse Enterprise Engineering Portfolio
 
-IAM-002 documents a live enterprise Joiner, Mover, Leaver, and Reporting automation workflow for the OmniVerse Active Directory environment.
+[Back to Portfolio](https://github.com/KSWISHA9)
 
-This project demonstrates a realistic IAM lifecycle process using:
+Identity lifecycle automation for Joiner-Mover-Leaver workflows using PowerShell and Microsoft Graph - including a real production hybrid identity migration for MileHighKids.
 
-- HR source-of-truth data
-- ServiceNow-style ticket IDs
-- Approval validation
-- Active Directory PowerShell automation
-- OU placement
-- Department-based group assignment
-- Mover access changes
-- Leaver disablement and access removal
-- Rollback logging
-- Microsoft Graph-ready cloud actions
-- Audit reporting
+---
+
+## Table of Contents
+
+- Business Request
+- Architecture
+- Walkthrough
+- Production Engagement
+- Skills Demonstrated
+- Technologies
+- Repository Structure
+- Lessons Learned
+- Future Enhancements
+- Related Projects
 
 ---
 
 ## Business Request
 
-Human Resources and IT Operations requested a standardized identity lifecycle workflow to reduce manual account administration, improve access accuracy, support auditability, and ensure joiners, movers, and leavers are processed consistently.
+OmniVerse required automated identity lifecycle management to eliminate manual provisioning errors, reduce access accumulation, and ensure consistent deprovisioning when users leave the organization.
+
+The IAM team was tasked with building Joiner, Mover, and Leaver automation workflows using PowerShell and Microsoft Graph, validated against a controlled user population.
 
 ---
 
-## Enterprise JML Architecture
+## Architecture
 
-```text
-HR Source of Truth
-        |
-        v
-ServiceNow-Style Request
-        |
-        v
-Approval Status Check
-        |
-        v
-IAM Validation Engine
-        |
-        +--> Joiner Automation
-        +--> Mover Automation
-        +--> Leaver Automation
-        |
-        v
-Active Directory
-        |
-        v
-Microsoft Entra ID / Graph Actions
-        |
-        v
-Audit Logs and Reporting
+```mermaid
+flowchart TD
+    A[HR Trigger] --> B{Lifecycle Event}
+    B -->|Joiner| C[Create Account]
+    B -->|Mover| D[Update Attributes and Groups]
+    B -->|Leaver| E[Disable and Deprovision]
+    C --> F[Assign Groups and Licenses]
+    D --> G[Update Department and Manager]
+    D --> H[Adjust Group Memberships]
+    E --> I[Disable Account]
+    E --> J[Remove All Group Memberships]
+    E --> K[Revoke Active Sessions]
+    E --> L[Export Deprovisioning Report]
 ```
 
 ---
 
-## Workflows Implemented
+## Walkthrough
 
-| Workflow | Purpose | Status |
-|---|---|---|
-| Validation Engine | Validates HR feed, approval status, departments, and request type | Complete |
-| Joiner | Creates approved new users in Active Directory and assigns groups | Complete |
-| Mover | Updates department, title, OU placement, and access groups | Complete |
-| Leaver | Disables account, removes access, moves user to Disabled Users OU | Complete |
-| Reporting | Produces lifecycle summary and audit evidence | Complete |
+![Joiner Workflow](screenshots/01-joiner-workflow.png)
+
+Joiner automation executed via PowerShell and Microsoft Graph - new user accounts created with correct department, manager, license, and group memberships in under 30 seconds.
 
 ---
 
-## Source of Truth
+![Mover Workflow](screenshots/02-mover-workflow.png)
 
-The HR source-of-truth feed is represented by:
-
-```text
-csv/hr-source-of-truth.csv
-```
-
-The automation only processes rows where:
-
-```text
-ApprovalStatus = Approved
-```
-
-Pending requests are logged and skipped. This simulates enterprise approval control before identity changes are executed.
+Mover workflow validated - department transfer triggered automatic group membership changes, manager reassignment, and attribute updates with an audit log exported.
 
 ---
 
-## Active Directory Integration
+![Leaver Workflow](screenshots/03-leaver-workflow.png)
 
-The automation was validated against the OmniVerse Active Directory domain:
-
-```text
-corp.omniverse.com
-```
-
-Joiner and mover accounts are placed in the existing department OU structure:
-
-```text
-OU=Users,OU=<Department>,OU=Departments,OU=OmniVerse,DC=corp,DC=omniverse,DC=com
-```
-
-Leaver accounts are moved to:
-
-```text
-OU=Disabled Users,OU=OmniVerse,DC=corp,DC=omniverse,DC=com
-```
+Leaver automation executed - account disabled, all group memberships removed, active sessions revoked, and a deprovisioning report generated confirming zero residual access.
 
 ---
 
-## Access Mapping
+![Access Validation Report](screenshots/04-access-validation.png)
 
-| Department | Groups |
+Post-lifecycle access validation confirming no orphaned accounts, no excessive memberships, and no disabled accounts retaining active group assignments.
+
+---
+
+![Microsoft Graph Output](screenshots/05-graph-output.png)
+
+Microsoft Graph PowerShell bulk operations output showing user creation, attribute assignment, and group membership changes executed at scale with zero errors.
+
+---
+
+## Production Engagement
+
+This repository includes real work from a client engagement for MileHighKids - a production hybrid identity migration from hamptonroadshs.org to milehighkids.org.
+
+| Item | Detail |
 |---|---|
-| Engineering | GG-Engineering |
-| Security | GG-Security |
-| IT | GG-IT, GG-HelpDesk |
-| HR | GG-HR |
-| Finance | GG-Finance |
+| Client | MileHighKids |
+| Scope | 61 users hard-matched via Entra Connect |
+| Method | ImmutableID resolution via Microsoft Graph PATCH |
+| Outcome | Zero errors, zero user disruption |
 
----
-
-## Lifecycle Evidence
-
-### 1. Validation Engine Output
-
-![Validation Engine Output](screenshots/01-validation-engine-output.png)
-
-The validation engine processed the HR source-of-truth feed, confirmed approved requests, and blocked a pending mover request.
-
----
-
-### 2. Joiner Automation Output
-
-![Joiner Automation Output](screenshots/02-joiner-automation-output.png)
-
-The Joiner workflow created approved AD users, placed them into the correct department OUs, assigned groups, and staged license actions.
-
----
-
-### 3. AD Users Created and Verified
-
-![AD Users Created](screenshots/03-ad-users-created.png)
-
-AD verification confirmed created users, UPNs, departments, titles, office locations, and ticket metadata.
-
----
-
-### 4. Group Memberships Verified
-
-![Group Memberships Verified](screenshots/04-group-memberships-verified.png)
-
-Group membership verification confirmed department-based access assignment.
-
----
-
-### 5. Mover Automation Output
-
-![Mover Automation Output](screenshots/05-mover-automation-output.png)
-
-The Mover workflow updated Peter Parker from IT to Engineering and changed his access accordingly.
-
----
-
-### 6. Mover Access Verified
-
-![Mover Access Verified](screenshots/06-mover-access-verified.png)
-
-Verification confirmed Peter Parker's updated department, title, description, OU placement, and Engineering group membership.
-
----
-
-### 7. Leaver Automation Output
-
-![Leaver Automation Output](screenshots/07-leaver-automation-output.png)
-
-The Leaver workflow removed access, disabled Natasha Romanoff's AD account, moved the account to the Disabled Users OU, and staged cloud offboarding actions.
-
----
-
-### 8. Disabled User Verified
-
-![Disabled User Verified](screenshots/08-leaver-disabled-user-verified.png)
-
-Verification confirmed Natasha Romanoff was disabled and moved to the Disabled Users OU.
-
----
-
-### 9. Identity Lifecycle Report
-
-![Identity Lifecycle Report](screenshots/09-identity-lifecycle-report.png)
-
-The reporting workflow summarized Joiner, Mover, Leaver, audit logging, and staged Microsoft Graph actions.
-
----
-
-## Validation Summary
-
-| Control | Result |
-|---|---|
-| HR source-of-truth feed processed | Passed |
-| Approval status enforced | Passed |
-| Pending request skipped | Passed |
-| Joiner users created in AD | Passed |
-| Department OU placement completed | Passed |
-| Group assignment completed | Passed |
-| Mover updated department/title/access | Passed |
-| Leaver removed access | Passed |
-| Leaver disabled and moved account | Passed |
-| Rollback context logged | Passed |
-| Microsoft Graph actions staged | Passed |
-| Audit report generated | Passed |
-
----
-
-## Microsoft Graph-Ready Actions
-
-The live AD workflow stages future Microsoft Graph actions, including:
-
-- Microsoft 365 license assignment
-- Blocking Entra sign-in
-- Revoking refresh tokens
-- Removing licenses during offboarding
-- Cloud-side lifecycle reporting
-
----
-
-## Rollback Strategy
-
-The Leaver workflow records rollback context before destructive actions, including the original distinguished name before the account is moved.
-
-Future rollback improvements include:
-
-- Exporting pre-change group membership
-- Re-adding groups from rollback file
-- Restoring OU placement
-- Restoring account status
-- Ticket-based rollback approval
+See IAM-007 for the full production migration documentation.
 
 ---
 
 ## Skills Demonstrated
 
-- Identity Lifecycle Management
-- Joiner / Mover / Leaver Automation
-- Active Directory PowerShell
-- HR Source-of-Truth Design
-- ServiceNow-Style Ticket Processing
-- Approval-Based Workflow Control
-- OU Placement
-- RBAC Group Mapping
-- Offboarding Controls
-- Audit Logging
-- Rollback Planning
-- Microsoft Graph Integration Planning
-- Enterprise IAM Documentation
+- Identity Lifecycle Automation
+- Joiner-Mover-Leaver Workflows
+- Microsoft Graph PowerShell
+- Bulk User Operations at Scale
+- Group Membership Management
+- License Assignment Automation
+- Deprovisioning and Session Revocation
+- Access Validation and Reporting
+- Real Production Migration Experience
+- ImmutableID Hard-Match Resolution
+
+---
+
+## Technologies
+
+| Technology | Purpose |
+|---|---|
+| Microsoft Entra ID | Cloud identity platform |
+| Microsoft Graph PowerShell | Automation and bulk operations |
+| Active Directory | On-premises identity source |
+| Microsoft Entra Connect | Hybrid synchronization |
+| PowerShell 5.1 | Lifecycle automation scripts |
+
+---
+
+## Repository Structure
+
+```text
+IAM-003-Identity-Lifecycle-Automation/
+ss scripts/
+ss     New-JoinerAccount.ps1
+ss     Update-MoverAccount.ps1
+ss     Remove-LeaverAccount.ps1
+ss     Validate-LifecycleAccess.ps1
+ss     Export-LifecycleReport.ps1
+ss docs/
+ss     JML-Workflow.md
+ss     Hard-Match-Runbook.md
+ss screenshots/
+ss README.md
+```
+
+---
+
+## Lessons Learned
+
+- Deprovisioning is harder than provisioning - most organizations have no defined standard process for it.
+- Group membership removal must happen before account disable to prevent residual access through re-enablement.
+- ImmutableID conflicts require a specific purge-and-resync sequence to resolve cleanly.
+- Access validation reports should always run after lifecycle events to confirm zero residual access.
 
 ---
 
 ## Future Enhancements
 
-- Live Microsoft Graph license assignment
-- Entra Connect delta sync trigger
-- Manager attribute lookup and assignment
-- Email notifications to HR and managers
-- ServiceNow API integration
-- CSV rollback package generation
-- Access review integration
-- Dynamic group automation
-- Sentinel monitoring for lifecycle events
+- Microsoft Entra Lifecycle Workflows integration
+- HR system trigger via Logic Apps or Azure Automation
+- Manager self-service access requests
+- Integration with IAM-005 Entitlement Management
+---
 
+## Related Projects
+
+| Project | Description |
+|---|---|
+| [INFRA-001 Enterprise Active Directory](https://github.com/KSWISHA9/INFRA-001-Enterprise-Active-Directory-Infrastructure) | DNS, DHCP, OUs, GPOs, 2,000 users |
+| [IAM-001 Hybrid Identity Engineering](https://github.com/KSWISHA9/IAM-001-Hybrid-Identity-Engineering) | Entra Connect, sync, hard/soft match |
+| [IAM-002 Enterprise Application Onboarding](https://github.com/KSWISHA9/IAM-002-Enterprise-Application-Onboarding-SSO) | SAML, OIDC, OAuth, SCIM, Keycloak |
+| [IAM-003 Identity Lifecycle Automation](https://github.com/KSWISHA9/IAM-003-Identity-Lifecycle-Automation) | Joiner-Mover-Leaver, Graph, RBAC |
+| [IAM-004 Conditional Access and Zero Trust](https://github.com/KSWISHA9/IAM-004-Conditional-Access-Zero-Trust) | MFA, CA policies, named locations |
+| [IAM-005 Identity Governance](https://github.com/KSWISHA9/IAM-005-Identity-Governance) | PIM, Access Reviews, Entitlement Management |
+| [IAM-006 Identity Operations and Risk Analytics](https://github.com/KSWISHA9/IAM-006-Enterprise-Identity-Operations-Risk-Analytics) | Risk scoring, dashboards, remediation |
+| [IAM-007 Enterprise Hybrid Identity Migration](https://github.com/KSWISHA9/IAM-007-Enterprise-Hybrid-Identity-Migration) | Real production migration, 61 users |
+
+---
+
+Created by **Keshawn Lynch**
