@@ -4,7 +4,7 @@
 
 [Back to Portfolio](https://github.com/KSWISHA9)
 
-Identity lifecycle automation for Joiner-Mover-Leaver workflows using PowerShell and Microsoft Graph - including a real production hybrid identity migration for MileHighKids.
+Identity lifecycle automation for Joiner-Mover-Leaver workflows using PowerShell and Microsoft Graph, with validation reporting and hybrid identity migration alignment.
 
 ---
 
@@ -13,7 +13,8 @@ Identity lifecycle automation for Joiner-Mover-Leaver workflows using PowerShell
 - Business Request
 - Architecture
 - Walkthrough
-- Production Engagement
+- Evidence Gallery
+- Migration Alignment
 - Skills Demonstrated
 - Technologies
 - Repository Structure
@@ -52,48 +53,96 @@ flowchart TD
 
 ## Walkthrough
 
-![Joiner Workflow](screenshots/01-joiner-workflow.png)
+### Validation Engine Output
 
-Joiner automation executed via PowerShell and Microsoft Graph - new user accounts created with correct department, manager, license, and group memberships in under 30 seconds.
+![Validation engine output](screenshots/01-validation-engine-output.png)
 
----
-
-![Mover Workflow](screenshots/02-mover-workflow.png)
-
-Mover workflow validated - department transfer triggered automatic group membership changes, manager reassignment, and attribute updates with an audit log exported.
+Shows the pre-run validation engine confirming required CSV data, account attributes, and lifecycle workflow inputs before automation executes.
 
 ---
 
-![Leaver Workflow](screenshots/03-leaver-workflow.png)
+### Joiner Automation Output
 
-Leaver automation executed - account disabled, all group memberships removed, active sessions revoked, and a deprovisioning report generated confirming zero residual access.
+![Joiner automation output](screenshots/02-joiner-automation-output.png)
 
----
-
-![Access Validation Report](screenshots/04-access-validation.png)
-
-Post-lifecycle access validation confirming no orphaned accounts, no excessive memberships, and no disabled accounts retaining active group assignments.
+Shows the joiner workflow creating new user accounts with standardized attributes, department data, manager mapping, and group assignment logic.
 
 ---
 
-![Microsoft Graph Output](screenshots/05-graph-output.png)
+### AD Users Created
 
-Microsoft Graph PowerShell bulk operations output showing user creation, attribute assignment, and group membership changes executed at scale with zero errors.
+![AD users created](screenshots/03-ad-users-created.png)
+
+Shows the created Active Directory users after joiner automation completed.
 
 ---
 
-## Production Engagement
+### Group Memberships Verified
 
-This repository includes real work from a client engagement for MileHighKids - a production hybrid identity migration from hamptonroadshs.org to milehighkids.org.
+![Group memberships verified](screenshots/04-group-memberships-verified.png)
+
+Shows assigned group memberships after provisioning, validating that role-based access was applied correctly.
+
+---
+
+### Mover Automation Output
+
+![Mover automation output](screenshots/05-mover-automation-output.png)
+
+Shows the mover workflow updating user attributes and access when a department or role change occurs.
+
+---
+
+### Mover Access Verified
+
+![Mover access verified](screenshots/06-mover-access-verified.png)
+
+Shows post-mover access validation after group memberships and user attributes were updated.
+
+---
+
+### Leaver Automation Output
+
+![Leaver automation output](screenshots/07-leaver-automation-output.png)
+
+Shows the leaver workflow disabling accounts and preparing access removal for departing users.
+
+---
+
+### Disabled User Verified
+
+![Leaver disabled user verified](screenshots/08-leaver-disabled-user-verified.png)
+
+Shows the disabled account state after leaver automation completed.
+
+---
+
+### Identity Lifecycle Report
+
+![Identity lifecycle report](screenshots/09-identity-lifecycle-report.png)
+
+Shows the generated lifecycle report used to validate joiner, mover, and leaver results.
+
+---
+
+## Evidence Gallery
+
+The screenshots above show the workflow end to end: validation, joiner provisioning, RBAC assignment, mover updates, leaver deprovisioning, disabled-account verification, and lifecycle reporting.
+
+---
+
+## Migration Alignment
+
+This repository aligns with the IAM-007 hybrid identity migration case study by showing how lifecycle automation supports identity consistency before, during, and after migration work.
 
 | Item | Detail |
 |---|---|
-| Client | MileHighKids |
-| Scope | 61 users hard-matched via Entra Connect |
-| Method | ImmutableID resolution via Microsoft Graph PATCH |
-| Outcome | Zero errors, zero user disruption |
+| Related Migration | IAM-007 Enterprise Hybrid Identity Migration |
+| Scope | 61 users aligned via Entra Connect hard-match workflow |
+| Method | ImmutableID resolution and lifecycle validation |
+| Outcome | Zero-error migration alignment and validated identity state |
 
-See IAM-007 for the full production migration documentation.
+See [IAM-007](https://github.com/KSWISHA9/IAM-007-Enterprise-Hybrid-Identity-Migration) for the full sanitized migration case study.
 
 ---
 
@@ -107,7 +156,7 @@ See IAM-007 for the full production migration documentation.
 - License Assignment Automation
 - Deprovisioning and Session Revocation
 - Access Validation and Reporting
-- Real Production Migration Experience
+- Hybrid Migration Alignment
 - ImmutableID Hard-Match Resolution
 
 ---
@@ -171,7 +220,7 @@ ss README.md
 | [IAM-004 Conditional Access and Zero Trust](https://github.com/KSWISHA9/IAM-004-Conditional-Access-Zero-Trust) | MFA, CA policies, named locations |
 | [IAM-005 Identity Governance](https://github.com/KSWISHA9/IAM-005-Identity-Governance) | PIM, Access Reviews, Entitlement Management |
 | [IAM-006 Identity Operations and Risk Analytics](https://github.com/KSWISHA9/IAM-006-Enterprise-Identity-Operations-Risk-Analytics) | Risk scoring, dashboards, remediation |
-| [IAM-007 Enterprise Hybrid Identity Migration](https://github.com/KSWISHA9/IAM-007-Enterprise-Hybrid-Identity-Migration) | Real production migration, 61 users |
+| [IAM-007 Enterprise Hybrid Identity Migration](https://github.com/KSWISHA9/IAM-007-Enterprise-Hybrid-Identity-Migration) | Hybrid identity migration case study, 61 users |
 
 ---
 
