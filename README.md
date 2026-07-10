@@ -4,6 +4,11 @@
 
 [Back to Portfolio](https://github.com/KSWISHA9)
 
+![Microsoft Graph](https://img.shields.io/badge/Microsoft%20Graph-0078D4?style=for-the-badge&logo=microsoft&logoColor=white)
+![PowerShell](https://img.shields.io/badge/PowerShell-5391FE?style=for-the-badge&logo=powershell&logoColor=white)
+![Microsoft Entra ID](https://img.shields.io/badge/Microsoft%20Entra%20ID-0078D4?style=for-the-badge&logo=microsoft&logoColor=white)
+![Lifecycle Automation](https://img.shields.io/badge/Lifecycle%20Automation-111827?style=for-the-badge&logo=githubactions&logoColor=white)
+
 Identity lifecycle automation for Joiner-Mover-Leaver workflows using PowerShell and Microsoft Graph, with validation reporting and hybrid identity migration alignment.
 
 ---
