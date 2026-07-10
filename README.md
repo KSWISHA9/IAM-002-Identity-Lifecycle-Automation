@@ -17,8 +17,9 @@ Identity lifecycle automation for Joiner-Mover-Leaver workflows using PowerShell
 
 - Business Request
 - Architecture
-- Walkthrough
+- Evidence Links
 - Evidence Gallery
+- What This Proves
 - Migration Alignment
 - Skills Demonstrated
 - Technologies
@@ -56,7 +57,18 @@ flowchart TD
 
 ---
 
-## Walkthrough
+## Evidence Links
+
+- [View all screenshots](screenshots/)
+- [Review lifecycle scripts](scripts/)
+- [Review workflow documentation](docs/)
+- [Review IAM-007 migration alignment](https://github.com/KSWISHA9/IAM-007-Enterprise-Hybrid-Identity-Migration)
+
+---
+
+## Evidence Gallery
+
+The screenshots below show the lifecycle automation workflow end to end: validation, joiner provisioning, RBAC assignment, mover updates, leaver deprovisioning, disabled-account verification, and lifecycle reporting.
 
 ### Validation Engine Output
 
@@ -130,9 +142,13 @@ Shows the generated lifecycle report used to validate joiner, mover, and leaver 
 
 ---
 
-## Evidence Gallery
+## What This Proves
 
-The screenshots above show the workflow end to end: validation, joiner provisioning, RBAC assignment, mover updates, leaver deprovisioning, disabled-account verification, and lifecycle reporting.
+- Built Joiner, Mover, and Leaver automation workflows using PowerShell and identity data inputs.
+- Validated account creation, attribute updates, access changes, disabled-account state, and lifecycle reporting.
+- Demonstrated RBAC-style group assignment and access cleanup across identity lifecycle events.
+- Connected lifecycle automation to hybrid migration readiness and ImmutableID alignment.
+- Produced evidence that automation results were validated after each lifecycle state change.
 
 ---
 
@@ -182,17 +198,17 @@ See [IAM-007](https://github.com/KSWISHA9/IAM-007-Enterprise-Hybrid-Identity-Mig
 
 ```text
 IAM-003-Identity-Lifecycle-Automation/
-ss scripts/
-ss     New-JoinerAccount.ps1
-ss     Update-MoverAccount.ps1
-ss     Remove-LeaverAccount.ps1
-ss     Validate-LifecycleAccess.ps1
-ss     Export-LifecycleReport.ps1
-ss docs/
-ss     JML-Workflow.md
-ss     Hard-Match-Runbook.md
-ss screenshots/
-ss README.md
+|-- scripts/
+|   |-- New-JoinerAccount.ps1
+|   |-- Update-MoverAccount.ps1
+|   |-- Remove-LeaverAccount.ps1
+|   |-- Validate-LifecycleAccess.ps1
+|   `-- Export-LifecycleReport.ps1
+|-- docs/
+|   |-- JML-Workflow.md
+|   `-- Hard-Match-Runbook.md
+|-- screenshots/
+`-- README.md
 ```
 
 ---
@@ -212,6 +228,7 @@ ss README.md
 - HR system trigger via Logic Apps or Azure Automation
 - Manager self-service access requests
 - Integration with IAM-005 Entitlement Management
+
 ---
 
 ## Related Projects
@@ -221,7 +238,6 @@ ss README.md
 | [INFRA-001 Enterprise Active Directory](https://github.com/KSWISHA9/INFRA-001-Enterprise-Active-Directory-Infrastructure) | DNS, DHCP, OUs, GPOs, 2,000 users |
 | [IAM-001 Hybrid Identity Engineering](https://github.com/KSWISHA9/IAM-001-Hybrid-Identity-Engineering) | Entra Connect, sync, hard/soft match |
 | [IAM-002 Enterprise Application Onboarding](https://github.com/KSWISHA9/IAM-002-Enterprise-Application-Onboarding-SSO) | SAML, OIDC, OAuth, SCIM, Keycloak |
-| [IAM-003 Identity Lifecycle Automation](https://github.com/KSWISHA9/IAM-003-Identity-Lifecycle-Automation) | Joiner-Mover-Leaver, Graph, RBAC |
 | [IAM-004 Conditional Access and Zero Trust](https://github.com/KSWISHA9/IAM-004-Conditional-Access-Zero-Trust) | MFA, CA policies, named locations |
 | [IAM-005 Identity Governance](https://github.com/KSWISHA9/IAM-005-Identity-Governance) | PIM, Access Reviews, Entitlement Management |
 | [IAM-006 Identity Operations and Risk Analytics](https://github.com/KSWISHA9/IAM-006-Enterprise-Identity-Operations-Risk-Analytics) | Risk scoring, dashboards, remediation |
